@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarathy V — Software Engineer</title>
+<meta name="description" content="Sarathy V builds mobile and full-stack software people actually use. Software engineering intern at Zoho. Flutter, Firebase, React, Node.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141310'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23f2ede3' text-anchor='middle'%3ES.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2ede3;
+    --paper-dim: #eae4d6;
+    --ink: #141310;
+    --ink-soft: #4c4a43;
+    --ink-faint: #8a867a;
+    --rule: #c9c2b0;
+    --accent: #c8451b;
+    --serif: "Fraunces", Georgia, serif;
+    --mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 380;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  a { color: inherit; }
+
+  /* ---- grain ---- */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 999;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- scroll progress hairline ---- */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 1000;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 56px);
+  }
+
+  /* ---- top bar ---- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .topbar .brand { font-weight: 500; white-space: nowrap; }
+  .topbar nav { display: flex; gap: clamp(12px, 2.5vw, 28px); }
+  .topbar nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color .15s ease;
+  }
+  .topbar nav a:hover { color: var(--accent); }
+  .topbar .clock { color: var(--ink-soft); white-space: nowrap; }
+  .status-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 7px;
+    animation: pulse 2.4s ease infinite;
+    vertical-align: 1px;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+  /* ---- hero ---- */
+  .hero { padding-top: clamp(56px, 9vh, 110px); }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .kicker::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--rule);
+    align-self: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 12.5vw, 168px);
+    line-height: .92;
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    margin: 22px 0 8px;
+    text-wrap: balance;
+  }
+  .hero h1 .thin { font-weight: 300; font-style: italic; color: var(--ink-soft); }
+  .hero h1 .accent { color: var(--accent); }
+
+  .hero-sub {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    margin-top: clamp(32px, 5vh, 56px);
+    padding-top: 28px;
+    border-top: 1px solid var(--ink);
+  }
+  .hero-sub .lede {
+    font-size: clamp(19px, 2.2vw, 26px);
+    line-height: 1.42;
+    font-weight: 380;
+    max-width: 30ch;
+    text-wrap: pretty;
+  }
+  .hero-sub .lede em { font-style: italic; color: var(--accent); }
+
+  .spec {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    display: grid;
+    gap: 0;
+    align-content: start;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .spec-row:first-child { border-top: 1px solid var(--rule); }
+  .spec-row dt { color: var(--ink-faint); text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; padding-top: 2px; }
+  .spec-row dd { color: var(--ink); }
+
+  /* ---- ticker ---- */
+  .ticker {
+    margin-top: clamp(56px, 9vh, 100px);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 10px 0;
+    color: var(--ink-soft);
+  }
+  .ticker-track { display: inline-block; animation: tick 36s linear infinite; }
+  .ticker span { margin: 0 26px; }
+  .ticker b { color: var(--accent); font-weight: 500; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .status-dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---- sections ---- */
+  section.wrap { padding-top: clamp(72px, 11vh, 128px); scroll-margin-top: 24px; }
+  .contact { scroll-margin-top: 42px; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 0;
+  }
+  .sec-head .no {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: .1em;
+  }
+  .sec-head h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .sec-head .note {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    text-align: right;
+  }
+
+  /* ---- experience ledger ---- */
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1.1fr) minmax(0, 1.6fr);
+    gap: clamp(20px, 3vw, 48px);
+    padding: clamp(26px, 3.5vh, 40px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ledger-row .when {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding-top: 6px;
+  }
+  .ledger-row .when .live { color: var(--accent); }
+  .ledger-row h3 {
+    font-size: clamp(21px, 2.4vw, 28px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .ledger-row .org {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 8px;
+    letter-spacing: .04em;
+  }
+  .ledger-row .what {
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .ledger-row .what strong { color: var(--ink); font-weight: 500; }
+  .tags {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: .05em;
+  }
+  .tags i { font-style: normal; }
+  .tags i + i::before { content: " · "; color: var(--rule); margin: 0 2px; }
+
+  /* ---- projects index ---- */
+  .proj-list { counter-reset: proj; }
+  .proj-row {
+    display: block;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding: clamp(20px, 3vh, 30px) 0;
+    position: relative;
+    transition: padding-left .25s cubic-bezier(.4,0,.2,1);
+  }
+  .proj-row:hover { padding-left: 18px; }
+  .proj-row::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: -1px;
+    width: 0;
+    background: var(--ink);
+    transition: width .25s cubic-bezier(.4,0,.2,1);
+    z-index: -1;
+  }
+  .proj-main {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1.3fr) minmax(0, 1.5fr) 120px;
+    gap: clamp(14px, 2.5vw, 36px);
+    align-items: baseline;
+  }
+  .proj-main .idx {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .proj-main .idx::before {
+    counter-increment: proj;
+    content: counter(proj, decimal-leading-zero);
+  }
+  .proj-main .name {
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .proj-row:hover .name { font-style: italic; color: var(--accent); }
+  .proj-main .desc {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .proj-main .fact {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-align: right;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    line-height: 1.6;
+  }
+  .proj-main .fact b { display: block; color: var(--ink); font-weight: 500; font-size: 13px; }
+  .proj-meta {
+    margin-top: 10px;
+    padding-left: calc(44px + clamp(14px, 2.5vw, 36px));
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: .05em;
+  }
+
+  /* ---- record / awards ---- */
+  .record { display: grid; grid-template-columns: repeat(2, 1fr); border-left: 1px solid var(--rule); }
+  .record-cell {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: clamp(22px, 3vh, 34px) clamp(18px, 2.5vw, 30px);
+  }
+  .record-cell .place {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .record-cell h3 {
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 500;
+    margin-top: 10px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .record-cell .where {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    margin-top: 8px;
+  }
+
+  /* ---- capabilities ---- */
+  .caps { border-top: none; }
+  .caps-row {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: clamp(16px, 3vw, 40px);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .caps-row .cat {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--ink-faint);
+  }
+  .caps-row .list {
+    font-size: clamp(17px, 1.9vw, 21px);
+    font-weight: 420;
+    line-height: 1.55;
+  }
+  .caps-row .list em { font-style: italic; color: var(--accent); }
+  .caps-foot {
+    margin-top: 22px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  /* ---- education ---- */
+  .edu-row {
+    display: grid;
+    grid-template-columns: 150px 1fr auto;
+    gap: clamp(20px, 3vw, 48px);
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .edu-row .when { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .edu-row h3 { font-size: clamp(18px, 2vw, 23px); font-weight: 500; letter-spacing: -0.01em; }
+  .edu-row .org { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); margin-top: 6px; }
+  .edu-row .score { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+
+  /* ---- contact ---- */
+  .contact {
+    margin-top: clamp(80px, 12vh, 140px);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .contact ::selection { background: var(--paper); color: var(--ink); }
+  .contact-inner { padding-top: clamp(64px, 9vh, 110px); padding-bottom: 48px; }
+  .contact .kicker { color: #9c988b; }
+  .contact .kicker::after { border-color: #3a3831; }
+  .contact h2 {
+    font-size: clamp(34px, 7vw, 92px);
+    font-weight: 480;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    margin: 26px 0 0;
+    text-wrap: balance;
+  }
+  .contact h2 em { font-style: italic; font-weight: 320; color: #b8b2a2; }
+  .email-line {
+    display: inline-block;
+    margin-top: clamp(30px, 5vh, 48px);
+    font-family: var(--mono);
+    font-size: clamp(15px, 2.4vw, 24px);
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid #57544a;
+    padding-bottom: 6px;
+    transition: border-color .2s ease, color .2s ease;
+    word-break: break-all;
+  }
+  .email-line:hover { border-color: var(--accent); color: #f6b89f; }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(18px, 4vw, 44px);
+    margin-top: clamp(40px, 6vh, 64px);
+    padding-top: 24px;
+    border-top: 1px solid #3a3831;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .contact-links a { color: #b8b2a2; text-decoration: none; transition: color .15s ease; }
+  .contact-links a:hover { color: var(--paper); }
+  .colophon {
+    margin-top: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #6e6a5e;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  /* ---- reveal ---- */
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,.6,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 860px) {
+    .hero-sub { grid-template-columns: 1fr; }
+    .ledger-row { grid-template-columns: 1fr; gap: 10px; }
+    .ledger-row .what { margin-top: 4px; }
+    .proj-main { grid-template-columns: 30px 1fr; row-gap: 8px; }
+    .proj-main .desc { grid-column: 2; }
+    .proj-main .fact { grid-column: 2; text-align: left; margin-top: 2px; }
+    .proj-main .fact b { display: inline; margin-right: 8px; }
+    .proj-meta { padding-left: calc(30px + clamp(14px, 2.5vw, 36px)); }
+    .record { grid-template-columns: 1fr; }
+    .caps-row { grid-template-columns: 1fr; gap: 8px; }
+    .edu-row { grid-template-columns: 1fr; gap: 6px; }
+    .topbar nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">Sarathy&nbsp;V</span>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#record">Record</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="clock"><span class="status-dot" aria-hidden="true"></span>Puducherry, IN — <span id="ist">--:--</span> IST</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="kicker rv">Software engineer · est. 2005 · currently interning at Zoho</p>
+    <h1 class="rv">Ships software<br><span class="thin">that people</span> <span class="accent">actually&nbsp;use.</span></h1>
+
+    <div class="hero-sub">
+      <p class="lede rv">I'm Sarathy — a mobile &amp; full-stack developer from Puducherry, India. I've put apps in front of <em>real users in four countries</em>, not just in a repo. Flutter on the front, whatever the job needs behind it.</p>
+      <dl class="spec rv">
+        <div class="spec-row"><dt>Now</dt><dd>SWE Intern, Zoho Corporation</dd></div>
+        <div class="spec-row"><dt>Also</dt><dd>Flutter Dev, FixinGuru (SG, remote)</dd></div>
+        <div class="spec-row"><dt>Study</dt><dd>B.Tech AI &amp; Data Science, '27</dd></div>
+        <div class="spec-row"><dt>Stack</dt><dd>Flutter · Firebase · React · Node</dd></div>
+        <div class="spec-row"><dt>Status</dt><dd>Open to interesting work</dd></div>
+      </dl>
+    </div>
+
+    <div class="ticker rv" aria-hidden="true">
+      <div class="ticker-track" id="ticker">
+        <span><b>1st</b> — App Dev, Cliqtrix '26</span>
+        <span><b>1st</b> — App Dev, Jigyasa '25</span>
+        <span><b>1st</b> — Intra-Hackathon '25</span>
+        <span><b>2nd</b> — AI App, Jarvis '24</span>
+        <span><b>1,000+</b> users across SE Asia</span>
+        <span><b>4</b> countries in production</span>
+        <span>Open-source contributor — on_audio_query</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" class="wrap">
+    <div class="sec-head rv">
+      <span class="no">01</span>
+      <h2>Where I've worked</h2>
+      <span class="note">2025 — present</span>
+    </div>
+
+    <div class="ledger-row rv">
+      <div class="when"><span class="live">Jan 2026 — now</span></div>
+      <div>
+        <h3>Software Engineering Intern</h3>
+        <p class="org">Zoho Corporation · onsite</p>
+      </div>
+      <div>
+        <p class="what">Inside one of India's largest product companies, working on <strong>backend systems and enterprise-scale applications</strong> — reading big codebases, debugging production issues, and learning how software holds up at serious scale.</p>
+        <p class="tags"><i>Java</i><i>Backend</i><i>Enterprise systems</i></p>
+      </div>
+    </div>
+
+    <div class="ledger-row rv">
+      <div class="when"><span class="live">Feb 2025 — now</span></div>
+      <div>
+        <h3>Flutter Developer</h3>
+        <p class="org">FixinGuru · Singapore, remote</p>
+      </div>
+      <div>
+        <p class="what">Built a multilingual job-marketplace app that runs in <strong>four Southeast-Asian countries with 1,000+ users</strong>. Real-time Firestore under the hood, an AI-driven quote estimator on top, and query costs tuned down by hand.</p>
+        <p class="tags"><i>Flutter</i><i>Firestore</i><i>Firebase</i><i>i18n</i></p>
+      </div>
+    </div>
+
+    <div class="ledger-row rv" style="border-bottom-color: var(--ink);">
+      <div class="when">2025 — now</div>
+      <div>
+        <h3>Freelance Full-Stack Developer</h3>
+        <p class="org">Independent · remote</p>
+      </div>
+      <div>
+        <p class="what">Client work end to end: a responsive site for the <strong>Global Breastfeeding Clinic</strong> (React, Node, EmailJS) and <strong>Fitnosh</strong>, a health-food delivery app running on React with a Google Sheets API backend — shipped on Firebase Hosting.</p>
+        <p class="tags"><i>React</i><i>Node.js</i><i>Firebase Hosting</i></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="sec-head rv">
+      <span class="no">02</span>
+      <h2>Selected work</h2>
+      <span class="note">Things that shipped, not tutorials</span>
+    </div>
+
+    <div class="proj-list">
+      <a class="proj-row rv" href="https://github.com/sarathy0106" target="_blank" rel="noopener">
+        <div class="proj-main">
+          <span class="idx"></span>
+          <span class="name">FixinGuru Marketplace</span>
+          <span class="desc">Multilingual job marketplace with real-time Firestore sync and an AI quote estimator.</span>
+          <span class="fact"><b>1,000+ users</b>4 countries</span>
+        </div>
+        <p class="proj-meta">Flutter · Firestore · 2025</p>
+      </a>
+
+      <a class="proj-row rv" href="https://github.com/sarathy0106" target="_blank" rel="noopener">
+        <div class="proj-main">
+          <span class="idx"></span>
+          <span class="name">Gym Management App</span>
+          <span class="desc">Production Android app handling memberships and attendance for a local gym — in daily use.</span>
+          <span class="fact"><b>100+ members</b>daily use</span>
+        </div>
+        <p class="proj-meta">Flutter · Firebase · 2024</p>
+      </a>
+
+      <a class="proj-row rv" href="https://github.com/sarathy0106" target="_blank" rel="noopener">
+        <div class="proj-main">
+          <span class="idx"></span>
+          <span class="name">AgMarket Scraper</span>
+          <span class="desc">Automated pipeline pulling agricultural pricing from government portals, every single day.</span>
+          <span class="fact"><b>1,000+ points</b>daily</span>
+        </div>
+        <p class="proj-meta">Python · Automation · 2024</p>
+      </a>
+
+      <a class="proj-row rv" href="https://github.com/sarathy0106" target="_blank" rel="noopener">
+        <div class="proj-main">
+          <span class="idx"></span>
+          <span class="name">Event Management App</span>
+          <span class="desc">Registration and scheduling app used by a community running events at real scale.</span>
+          <span class="fact"><b>500+ participants</b></span>
+        </div>
+        <p class="proj-meta">Flutter · Android · 2024</p>
+      </a>
+
+      <a class="proj-row rv" href="https://github.com/sarathy0106" target="_blank" rel="noopener" style="border-bottom-color: var(--ink);">
+        <div class="proj-main">
+          <span class="idx"></span>
+          <span class="name">Macro Calculator</span>
+          <span class="desc">Cross-platform nutrition tracker with real-time macro math running in cloud functions.</span>
+          <span class="fact"><b>Serverless</b>cross-platform</span>
+        </div>
+        <p class="proj-meta">Cloud Functions · 2024</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="record" class="wrap">
+    <div class="sec-head rv">
+      <span class="no">03</span>
+      <h2>The record</h2>
+      <span class="note">Competitive results</span>
+    </div>
+    <div class="record" style="margin-top: -1px;">
+      <div class="record-cell rv">
+        <p class="place">1st place</p>
+        <h3>App Development</h3>
+        <p class="where">Cliqtrix 2026</p>
+      </div>
+      <div class="record-cell rv">
+        <p class="place">1st place</p>
+        <h3>App Development</h3>
+        <p class="where">Jigyasa 2025 · PTU</p>
+      </div>
+      <div class="record-cell rv">
+        <p class="place">1st place</p>
+        <h3>HR Management App</h3>
+        <p class="where">Intra-Hackathon 2025 · SMVEC</p>
+      </div>
+      <div class="record-cell rv">
+        <p class="place">2nd place</p>
+        <h3>AI Application</h3>
+        <p class="where">Jarvis Symposium 2024 · MVI Tech</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="wrap">
+    <div class="sec-head rv">
+      <span class="no">04</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="caps">
+      <div class="caps-row rv">
+        <span class="cat">Languages</span>
+        <p class="list">Dart, Java, Python, C — <em>Dart is home.</em></p>
+      </div>
+      <div class="caps-row rv">
+        <span class="cat">Mobile</span>
+        <p class="list">Flutter, Android Studio, Firebase, Firestore</p>
+      </div>
+      <div class="caps-row rv">
+        <span class="cat">Web</span>
+        <p class="list">React, Node.js, HTML/CSS, Supabase, Catalyst, Cloud Functions</p>
+      </div>
+      <div class="caps-row rv">
+        <span class="cat">AI / ML</span>
+        <p class="list">OpenCV, computer vision, speech recognition</p>
+      </div>
+      <div class="caps-row rv" style="border-bottom-color: var(--ink);">
+        <span class="cat">Process</span>
+        <p class="list">Git, GitLab, Docker, CI/CD, Scrum &amp; Kanban</p>
+      </div>
+    </div>
+    <p class="caps-foot rv">↳ Also: 50+ LeetCode problems · CodeChef contests · open-source contributor to the on_audio_query Flutter plugin (improved metadata retrieval performance).</p>
+  </section>
+
+  <section id="education" class="wrap">
+    <div class="sec-head rv">
+      <span class="no">05</span>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-row rv">
+      <span class="when">2023 — 2027</span>
+      <div>
+        <h3>B.Tech, Artificial Intelligence &amp; Data Science</h3>
+        <p class="org">Sri Manakula Vinayagar Engineering College, Puducherry</p>
+      </div>
+      <span class="score">CGPA 7.79</span>
+    </div>
+    <div class="edu-row rv" style="border-bottom-color: var(--ink);">
+      <span class="when">2022 — 2023</span>
+      <div>
+        <h3>Higher Secondary Certificate</h3>
+        <p class="org">Petit Seminaire Hr. Sec. School</p>
+      </div>
+      <span class="score">79.9%</span>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <p class="kicker rv">Get in touch — replies fast</p>
+    <h2 class="rv">Have something worth<br>building? <em>Let's talk.</em></h2>
+    <a class="email-line rv" href="mailto:sarathy01062005@gmail.com">sarathy01062005@gmail.com</a>
+    <div class="contact-links rv">
+      <a href="https://github.com/sarathy0106" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://linkedin.com/in/sarathyvaittianadasammy" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:sarathy01062005@gmail.com">Email ↗</a>
+    </div>
+    <div class="colophon">
+      <span>© <span id="yr">2026</span> Sarathy V — Puducherry, India</span>
+      <span>Set in Fraunces &amp; IBM Plex Mono. No template.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // duplicate ticker content for a seamless loop
+  var tk = document.getElementById('ticker');
+  tk.innerHTML += tk.innerHTML;
+
+  // IST clock
+  function clock() {
+    try {
+      var t = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+      document.getElementById('ist').textContent = t;
+    } catch (e) {}
+  }
+  clock();
+  setInterval(clock, 30000);
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // scroll progress
+  var bar = document.getElementById('progress');
+  addEventListener('scroll', function () {
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+  }, { passive: true });
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+</script>
+
+</body>
+</html>
